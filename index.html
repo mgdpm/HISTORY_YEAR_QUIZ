@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>日本史 YEAR QUIZ</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2c;--panel2:#182338;--line:#29364d;--text:#edf2fb;--muted:#9ba9bf;--accent:#9bd3c7;--accent2:#d7f3eb;--red:#ff8e8e;--gold:#f2cf83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17243b 0,#0b1020 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,textarea,input{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.brand{font-size:12px;letter-spacing:.22em;color:var(--accent);font-weight:800}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.04em}h1 span{color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 26px;line-height:1.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:11px 15px;font-weight:650}.tab.active,.btn.primary{background:var(--accent);color:#10201e;border-color:var(--accent)}
+.panel{background:linear-gradient(145deg,rgba(24,35,56,.96),rgba(16,25,42,.96));border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #0003}
+.hidden{display:none!important}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:800}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#0d1627;border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;font-size:24px;margin-top:4px}
+.progress{height:6px;background:#26334a;border-radius:9px;overflow:hidden;margin:16px 0 24px}.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.question{font-size:clamp(21px,4vw,30px);line-height:1.5;font-weight:750;margin:16px 0 24px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{display:flex;gap:12px;align-items:center;text-align:left;background:#0d1627;border:1px solid var(--line);border-radius:14px;padding:17px;color:var(--text);min-height:64px;transition:.15s}.answer:hover{border-color:var(--accent)}.answer .letter{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#23324a;color:var(--accent);font-weight:800;flex:none}.answer.correct{border-color:var(--accent);background:#17332f}.answer.wrong{border-color:var(--red);background:#351f2a}.answer:disabled{cursor:default;opacity:1}
+.feedback{margin-top:16px;padding:15px;border-radius:12px;background:#0d1627;border:1px solid var(--line);line-height:1.7}.feedback.good{border-color:#4d9b88}.feedback.bad{border-color:#a65b68}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn:disabled{opacity:.4;cursor:not-allowed}
+textarea{width:100%;min-height:220px;resize:vertical;background:#0d1627;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.7;outline:none}textarea:focus{border-color:var(--accent)}
+input[type=file]{max-width:100%;color:var(--muted)}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#29271f;color:#e8d8ad;border-radius:0 9px 9px 0;font-size:13px;line-height:1.6;margin:14px 0}
+.list{display:grid;gap:8px;margin-top:14px}.item{display:flex;justify-content:space-between;gap:12px;padding:12px;background:#0d1627;border:1px solid var(--line);border-radius:10px;font-size:13px}.item span{color:var(--muted)}
+footer{color:#718097;font-size:11px;text-align:center;margin-top:28px;line-height:1.8}
+@media(max-width:620px){.answers{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.wrap{padding-top:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="brand">HISTORY CHRONOLOGY TRAINING</div><div class="subbrand">日本史・年号トレーニング</div></div><div class="pill">20 QUESTIONS / SESSION</div></header>
+<h1>日本史 <span>YEAR QUIZ</span></h1>
+<p class="lead">出来事から年号を選ぶ、四択式の日本史トレーニング。<br>収録問題に加えて、自分の年表を読み込んで出題できます。</p>
+<div class="tabs">
+<button class="tab active" data-tab="quiz">クイズ</button><button class="tab" data-tab="import">年表を追加</button><button class="tab" data-tab="review">間違い復習</button><button class="tab" data-tab="stats">成績</button>
+</div>
+<section id="quiz" class="panel">
+<div id="startView">
+<div class="eyebrow">STANDARD SESSION</div><h2>20問チャレンジ</h2><p class="muted">収録問題と追加した問題からランダムに20問を出題します。選択肢は年号です。</p>
+<div class="stats"><div class="stat"><span class="small">収録問題</span><strong id="builtinCount">—</strong></div><div class="stat"><span class="small">自作問題</span><strong id="customCount">0</strong></div><div class="stat"><span class="small">復習待ち</span><strong id="mistakeCount">0</strong></div></div>
+<button class="btn primary" id="startBtn">テストを開始する →</button>
+</div>
+<div id="playView" class="hidden">
+<div class="row"><div class="eyebrow" id="category">時代</div><div class="small" id="counter">1 / 20</div></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions"><button class="btn primary hidden" id="nextBtn">次の問題 →</button><button class="btn hidden" id="quitBtn">中断する</button></div>
+</div>
+<div id="resultView" class="hidden">
+<div class="eyebrow">SESSION COMPLETE</div><h2>テスト終了</h2><div class="stats"><div class="stat"><span class="small">正解</span><strong id="score">0 / 20</strong></div><div class="stat"><span class="small">正答率</span><strong id="rate">0%</strong></div><div class="stat"><span class="small">復習待ち</span><strong id="resultMistakes">0</strong></div></div>
+<p id="resultMessage" class="muted"></p><div class="actions"><button class="btn primary" id="againBtn">もう一度挑戦</button><button class="btn" id="reviewFromResult">間違いを復習</button></div>
+</div>
+</section>
+<section id="import" class="panel hidden">
+<div class="eyebrow">CUSTOM TIMELINE</div><h2>自分の年表から問題を作る</h2>
+<p class="muted">「年号：出来事」の形式で入力してください。1行につき1問として登録します。</p>
+<div class="notice">例：<br>1192年：源頼朝が征夷大将軍に任命される<br>1221年：承久の乱<br>1232年：御成敗式目の制定<br><br>西暦は4桁の数字で入力してください。年号の後は「：」「:」「 」のいずれでも読み取ります。</div>
+<textarea id="timeline" placeholder="1192年：源頼朝が征夷大将軍に任命される&#10;1221年：承久の乱&#10;1232年：御成敗式目の制定"></textarea>
+<div class="actions"><button class="btn primary" id="addTimeline">問題を追加する</button><button class="btn" id="downloadTemplate">入力例をダウンロード</button></div>
+<div id="importMessage" class="feedback hidden"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<h3>ファイルから読み込む</h3><p class="small">.txt または .csv ファイルに対応。内容は上の入力欄と同じ形式にしてください。</p>
+<input type="file" id="fileInput" accept=".txt,.csv,text/plain,text/csv">
+<div class="actions"><button class="btn" id="exportData">自作問題をバックアップ（JSON）</button><input type="file" id="jsonInput" accept=".json,application/json"></div>
+<p class="small">データはこのブラウザ内に保存されます。別の端末・ブラウザには自動同期されません。</p>
+<h3>登録済みの自作問題</h3><div id="customList" class="list"></div>
+</section>
+<section id="review" class="panel hidden"><div class="eyebrow">WEAK POINTS</div><h2>間違い復習</h2><p class="muted">クイズで間違えた問題をまとめて再挑戦できます。</p><div id="reviewList" class="list"></div><div class="actions"><button class="btn primary" id="reviewBtn">間違い問題を解く</button><button class="btn" id="clearMistakes">復習リストをクリア</button></div></section>
+<section id="stats" class="panel hidden"><div class="eyebrow">YOUR RECORD</div><h2>学習成績</h2><div class="stats"><div class="stat"><span class="small">挑戦回数</span><strong id="attempts">0</strong></div><div class="stat"><span class="small">累計正解</span><strong id="totalCorrect">0</strong></div><div class="stat"><span class="small">累計出題</span><strong id="totalQuestions">0</strong></div></div><div class="stat"><span class="small">累計正答率</span><strong id="overallRate">—</strong></div><h3>時代別の収録問題</h3><div id="eraStats" class="list"></div><p class="small">成績・復習リストはブラウザのローカルストレージに保存されます。</p></section>
+<footer>日本史 YEAR QUIZ · 個人学習用<br>年号・出来事の表記は学習用の要約です。教科書・資料集と照合して活用してください。</footer>
+</div>
+<script>
+const BUILTIN = [
+[645,"乙巳の変","飛鳥時代"],[672,"壬申の乱","飛鳥時代"],[701,"大宝律令の制定","飛鳥時代"],[710,"平城京に遷都","奈良時代"],[712,"『古事記』の成立","奈良時代"],[720,"『日本書紀』の成立","奈良時代"],[743,"墾田永年私財法","奈良時代"],[752,"東大寺大仏の開眼供養","奈良時代"],[794,"平安京に遷都","平安時代"],[894,"遣唐使の停止","平安時代"],[935,"平将門の乱","平安時代"],[939,"藤原純友の乱","平安時代"],[1016,"藤原道長が摂政となる","平安時代"],[1051,"前九年合戦が始まる","平安時代"],[1083,"後三年合戦が始まる","平安時代"],[1086,"白河上皇が院政を開始","平安時代"],[1156,"保元の乱","平安時代"],[1159,"平治の乱","平安時代"],[1167,"平清盛が太政大臣となる","平安時代"],[1185,"壇ノ浦の戦い・守護地頭の設置","鎌倉時代"],[1192,"源頼朝が征夷大将軍に任命される","鎌倉時代"],[1205,"畠山重忠の乱（畠山重忠の乱）","鎌倉時代"],[1221,"承久の乱","鎌倉時代"],[1232,"御成敗式目の制定","鎌倉時代"],[1274,"文永の役","鎌倉時代"],[1281,"弘安の役","鎌倉時代"],[1297,"永仁の徳政令","鎌倉時代"],[1333,"鎌倉幕府の滅亡","鎌倉時代"],[1334,"建武の新政","南北朝時代"],[1336,"室町幕府の成立（建武式目）","南北朝時代"],[1392,"南北朝の合一","室町時代"],[1428,"正長の土一揆","室町時代"],[1467,"応仁の乱","室町時代"],[1485,"山城国一揆","室町時代"],[1488,"加賀の一向一揆","室町時代"],[1543,"鉄砲の伝来","戦国時代"],[1549,"フランシスコ・ザビエルが来日","戦国時代"],[1573,"室町幕府の滅亡","安土桃山時代"],[1582,"本能寺の変","安土桃山時代"],[1587,"バテレン追放令","安土桃山時代"],[1590,"豊臣秀吉が全国統一を達成","安土桃山時代"],[1592,"文禄の役","安土桃山時代"],[1597,"慶長の役","安土桃山時代"],[1600,"関ヶ原の戦い","江戸時代"],[1603,"徳川家康が征夷大将軍に任命される","江戸時代"],[1615,"武家諸法度・禁中並公家諸法度の制定","江戸時代"],[1635,"参勤交代の制度化","江戸時代"],[1637,"島原・天草一揆","江戸時代"],[1639,"ポルトガル船の来航禁止","江戸時代"],[1685,"生類憐みの令が出される","江戸時代"],[1716,"享保の改革が始まる","江戸時代"],[1787,"寛政の改革が始まる","江戸時代"],[1825,"異国船打払令","江戸時代"],[1837,"大塩平八郎の乱","江戸時代"],[1841,"天保の改革が始まる","江戸時代"],[1853,"ペリーが浦賀に来航","江戸時代"],[1854,"日米和親条約","江戸時代"],[1858,"日米修好通商条約","江戸時代"],[1860,"桜田門外の変","江戸時代"],[1867,"大政奉還","江戸時代"],[1868,"明治維新・五箇条の誓文","明治時代"],[1871,"廃藩置県","明治時代"],[1872,"学制の公布・新橋横浜間に鉄道開通","明治時代"],[1873,"地租改正条例・徴兵令","明治時代"],[1874,"民撰議院設立建白書","明治時代"],[1877,"西南戦争","明治時代"],[1881,"国会開設の勅諭","明治時代"],[1885,"内閣制度の創設","明治時代"],[1889,"大日本帝国憲法の発布","明治時代"],[1890,"第1回帝国議会","明治時代"],[1894,"日清戦争が始まる","明治時代"],[1895,"下関条約","明治時代"],[1902,"日英同盟","明治時代"],[1904,"日露戦争が始まる","明治時代"],[1905,"ポーツマス条約","明治時代"],[1910,"韓国併合","明治時代"],[1911,"関税自主権の回復","明治時代"],[1914,"第一次世界大戦に参戦","大正時代"],[1915,"二十一か条の要求","大正時代"],[1918,"米騒動・原敬内閣成立","大正時代"],[1925,"普通選挙法・治安維持法","大正時代"],[1929,"世界恐慌","昭和時代"],[1931,"満州事変","昭和時代"],[1932,"五・一五事件","昭和時代"],[1936,"二・二六事件","昭和時代"],[1937,"日中戦争が始まる","昭和時代"],[1941,"太平洋戦争が始まる","昭和時代"],[1945,"敗戦・ポツダム宣言受諾","昭和時代"],[1946,"日本国憲法公布","昭和時代"],[1947,"日本国憲法施行","昭和時代"],[1951,"サンフランシスコ平和条約調印","昭和時代"],[1955,"55年体制の成立","昭和時代"],[1960,"日米安全保障条約改定","昭和時代"],[1964,"東京オリンピック開催","昭和時代"],[1972,"沖縄返還・日中共同声明","昭和時代"],[1973,"第一次石油危機","昭和時代"],[1989,"消費税導入・昭和から平成へ","平成時代"],[1995,"阪神・淡路大震災","平成時代"],[2001,"中央省庁再編","平成時代"],[2011,"東日本大震災","平成時代"],[2019,"令和に改元","令和時代"]
+].map((x,i)=>({id:"b"+i,year:x[0],event:x[1],era:x[2],source:"builtin"}));
+const KEY="jyearquiz_v1";
+let custom=JSON.parse(localStorage.getItem(KEY+"_custom")||"[]");
+let mistakes=JSON.parse(localStorage.getItem(KEY+"_mistakes")||"[]");
+let record=JSON.parse(localStorage.getItem(KEY+"_record")||'{"attempts":0,"correct":0,"total":0}');
+let questions=[],index=0,score=0,answered=false,reviewMode=false;
+const $=id=>document.getElementById(id);
+const all=()=>[...BUILTIN,...custom];
+function save(){localStorage.setItem(KEY+"_custom",JSON.stringify(custom));localStorage.setItem(KEY+"_mistakes",JSON.stringify(mistakes));localStorage.setItem(KEY+"_record",JSON.stringify(record));}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function yearText(y){return y+"年"}
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["quiz","import","review","stats"].forEach(x=>$(x).classList.toggle("hidden",x!==name));refresh();}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function refresh(){
+$("builtinCount").textContent=BUILTIN.length;$("customCount").textContent=custom.length;$("mistakeCount").textContent=mistakes.length;
+$("reviewList").innerHTML=mistakes.length?mistakes.map(m=>`<div class="item"><b>${esc(m.event)}</b><span>${m.year}年</span></div>`).join(""):'<p class="muted">まだ復習問題はありません。</p>';
+$("customList").innerHTML=custom.length?custom.map((m,i)=>`<div class="item"><b>${esc(m.event)}</b><span>${m.year}年 <button data-del="${i}" style="margin-left:8px;color:#ff9a9a;background:none;border:0">削除</button></span></div>`).join(""):'<p class="muted">自作問題はまだ登録されていません。</p>';
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{custom.splice(+b.dataset.del,1);save();refresh()});
+$("attempts").textContent=record.attempts;$("totalCorrect").textContent=record.correct;$("totalQuestions").textContent=record.total;$("overallRate").textContent=record.total?Math.round(record.correct/record.total*100)+"%":"—";
+const eras=[...new Set(BUILTIN.map(q=>q.era))];$("eraStats").innerHTML=eras.map(e=>`<div class="item"><b>${e}</b><span>${BUILTIN.filter(q=>q.era===e).length}問</span></div>`).join("");
+$("reviewBtn").disabled=!mistakes.length;$("clearMistakes").disabled=!mistakes.length;
+}
+function start(list=all(),isReview=false){
+if(list.length<4){alert("四択を作るには、少なくとも4問の年表データが必要です。");return}
+questions=shuffle(list).slice(0,isReview?Math.min(20,list.length):20);index=0;score=0;reviewMode=isReview;
+$("startView").classList.add("hidden");$("resultView").classList.add("hidden");$("playView").classList.remove("hidden");$("quitBtn").classList.remove("hidden");showQuestion();
+}
+function showQuestion(){
+answered=false;const q=questions[index];$("category").textContent=q.era||"追加問題";$("counter").textContent=`${index+1} / ${questions.length}`;$("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=q.event+" が起きたのは何年？";
+let wrong=shuffle(all().filter(x=>x.year!==q.year).map(x=>x.year)).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+let choices=shuffle([q.year,...wrong]);$("answers").innerHTML=choices.map((y,i)=>`<button class="answer" data-year="${y}"><span class="letter">${"ABCD"[i]}</span><b>${y}年</b></button>`).join("");
+document.querySelectorAll(".answer").forEach(b=>b.onclick=()=>choose(+b.dataset.year,q));
+$("feedback").className="feedback hidden";$("nextBtn").classList.add("hidden");}
+function choose(year,q){
+if(answered)return;answered=true;const good=year===q.year;if(good)score++;
+document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;const y=+b.dataset.year;if(y===q.year)b.classList.add("correct");else if(y===year)b.classList.add("wrong")});
+const f=$("feedback");f.className="feedback "+(good?"good":"bad");f.innerHTML=`<b>${good?"正解！":"不正解"}</b><br>正解：${q.year}年<br><span class="muted">${esc(q.event)}（${esc(q.era||"自作年表")}）</span>`;
+if(!good){if(!mistakes.some(m=>m.id===q.id))mistakes.push(q); }else{mistakes=mistakes.filter(m=>m.id!==q.id)}
+save();$("nextBtn").textContent=index===questions.length-1?"結果を見る →":"次の問題 →";$("nextBtn").classList.remove("hidden");$("quitBtn").classList.add("hidden");}
+function finish(){
+record.attempts++;record.correct+=score;record.total+=questions.length;save();$("playView").classList.add("hidden");$("resultView").classList.remove("hidden");$("score").textContent=`${score} / ${questions.length}`;$("rate").textContent=Math.round(score/questions.length*100)+"%";$("resultMistakes").textContent=mistakes.length;$("resultMessage").textContent=score===questions.length?"全問正解！この調子で年代の流れを定着させよう。":score/questions.length>=.8?"いい調子。間違えた問題を確認して精度を上げよう。":"間違えた問題を復習リストに集めました。繰り返し解いて定着させよう。";refresh();}
+$("startBtn").onclick=()=>start();$("againBtn").onclick=()=>start();$("reviewFromResult").onclick=()=>{switchTab("review")};
+$("nextBtn").onclick=()=>{index++;if(index<questions.length)showQuestion();else finish()};
+$("quitBtn").onclick=()=>{if(confirm("テストを中断しますか？今回の成績は記録されません。")){ $("playView").classList.add("hidden");$("startView").classList.remove("hidden");}};
+$("reviewBtn").onclick=()=>start(mistakes,true);$("clearMistakes").onclick=()=>{if(confirm("復習リストを空にしますか？")){mistakes=[];save();refresh()}};
+function parseLines(text){
+const out=[],bad=[];text.split(/\r?\n/).forEach((line,i)=>{let s=line.trim();if(!s)return;let m=s.match(/^(\d{3,4})\s*年?\s*[：:,\t ]\s*(.+)$/);if(!m)m=s.match(/^(\d{3,4})年\s*(.+)$/);if(m){let year=+m[1],event=m[2].trim().replace(/^年?[：:]\s*/,"");if(year>=1&&year<=2100&&event)out.push({id:"c"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,6),year,event,era:"自作年表",source:"custom"});else bad.push(s)}else bad.push(s)});
+return {out,bad};}
+$("addTimeline").onclick=()=>{const p=parseLines($("timeline").value);const msg=$("importMessage");msg.classList.remove("hidden");if(!p.out.length){msg.className="feedback bad";msg.textContent="読み取れる行がありません。入力例の形式を確認してください。";return}const seen=new Set(custom.map(x=>x.year+"|"+x.event));const fresh=p.out.filter(x=>!seen.has(x.year+"|"+x.event));custom.push(...fresh);save();refresh();msg.className="feedback good";msg.textContent=`${fresh.length}問を追加しました。${p.bad.length?` 読み取れなかった行：${p.bad.length}行。`:''}${p.out.length-fresh.length?` 重複のため追加しなかった問題：${p.out.length-fresh.length}問。`:''}`;};
+$("fileInput").onchange=async e=>{const f=e.target.files[0];if(f){$("timeline").value=await f.text();}};
+$("downloadTemplate").onclick=()=>download("japanese_timeline_template.txt","1192年：源頼朝が征夷大将軍に任命される\n1221年：承久の乱\n1232年：御成敗式目の制定\n1274年：文永の役\n1281年：弘安の役");
+$("exportData").onclick=()=>download("japanese_year_quiz_backup.json",JSON.stringify(custom,null,2));
+$("jsonInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();const valid=data.filter(x=>Number.isInteger(+x.year)&&x.event);custom.push(...valid.map((x,i)=>({...x,id:"c"+Date.now()+"_"+i,year:+x.year,era:"自作年表",source:"custom"})));save();refresh();alert(valid.length+"問を読み込みました。")}catch{alert("JSONファイルを読み込めませんでした。")}};
+function download(name,content){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+refresh();
+</script>
+</body></html>
